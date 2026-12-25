@@ -1,0 +1,252 @@
+@import 'tailwindcss' source(none);
+@source '../src';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+@utility font-heading {
+  font-family: 'DM Sans', sans-serif;
+}
+
+@theme inline {
+  --font-sans: 'Inter', sans-serif;
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --color-brand: var(--brand);
+  --color-brand-deep: var(--brand-deep);
+  --color-mock-surface: var(--mock-surface);
+  --color-mock-panel: var(--mock-panel);
+  --color-mock-ink: var(--mock-ink);
+  --color-mock-line: var(--mock-line);
+  --color-mock-muted: var(--mock-muted);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  color-scheme: dark;
+  --background: #080809;
+  --foreground: #ffffff;
+  --card: #101216;
+  --card-foreground: #d9dbdd;
+  --popover: #101216;
+  --popover-foreground: #d9dbdd;
+  --primary: #2563eb;
+  --primary-foreground: #ffffff;
+  --secondary: #1e293b;
+  --secondary-foreground: #d9dbdd;
+  --muted: #14161b;
+  --muted-foreground: #64748b;
+  --accent: #2c84c3;
+  --accent-foreground: #ffffff;
+  --destructive: #ef4444;
+  --border: rgba(255, 255, 255, 0.09);
+  --input: rgba(255, 255, 255, 0.12);
+  --ring: #2c84c3;
+  --brand: #2c84c3;
+  --brand-deep: #1b3a6b;
+  --mock-surface: #f4f2f1;
+  --mock-panel: #ffffff;
+  --mock-ink: #1c1917;
+  --mock-line: #e7e3e1;
+  --mock-muted: #a8a29e;
+  --radius: 0.75rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@keyframes ticker-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-ticker {
+  animation: ticker-scroll 30s linear infinite;
+}
+
+/* ---- Hero entrance animations ---- */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes highlight-sweep {
+  from {
+  transform: rotate(-2deg) scaleX(0);
+  }
+  to {
+  transform: rotate(-2deg) scaleX(1);
+  }
+}
+
+@keyframes glow-breathe {
+  0%,
+  100% {
+    opacity: 0.75;
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-2%) scale(1.05);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-highlight {
+  transform-origin: left center;
+  animation: highlight-sweep 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.5s both;
+}
+
+.animate-glow {
+  animation: glow-breathe 9s ease-in-out infinite;
+}
+
+/* ---- Scroll reveal (toggles both directions) ---- */
+.reveal {
+  transition:
+    opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
+    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
+    filter 0.7s ease var(--reveal-delay, 0ms),
+    translate 0.3s ease,
+    border-color 0.3s ease,
+    background-color 0.3s ease,
+    box-shadow 0.3s ease,
+    color 0.3s ease;
+}
+
+.reveal-text:not(.is-visible) {
+  opacity: 0;
+  transform: translateY(32px);
+  filter: blur(6px);
+}
+
+.reveal-card:not(.is-visible) {
+  opacity: 0;
+  transform: translateY(64px) scale(0.92) rotate(var(--reveal-tilt, -2deg));
+}
+
+.reveal-card.is-visible {
+  transform: none;
+}
+
+/* ---- Card mockups: slow ambient motion ---- */
+@keyframes mock-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-24px) scale(1.022);
+  }
+}
+
+@keyframes mock-drift {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(15px) scale(1.016);
+  }
+}
+
+@keyframes mock-shimmer {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+
+.mock-float {
+  animation: mock-float 4.5s ease-in-out infinite;
+}
+
+.mock-drift {
+  animation: mock-drift 6s ease-in-out infinite;
+}
+
+.mock-shimmer {
+  animation: mock-shimmer 2.4s ease-in-out infinite;
+}
+
+.mock-shimmer:nth-child(2n) {
+  animation-delay: 0.8s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mock-float,
+  .mock-drift,
+  .mock-shimmer {
+    animation: none;
+  }
+  .animate-ticker,
+  .animate-fade-up,
+  .animate-highlight,
+  .animate-glow {
+    animation: none;
+  }
+  .animate-highlight {
+  transform: rotate(-2deg);
+  }
+}
+
+/* ---- Hero backdrop: vertical columns ---- */
+.hero-columns {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.032) 0px,
+    rgba(255, 255, 255, 0.032) 1px,
+    transparent 1px,
+    transparent 3px,
+    rgba(255, 255, 255, 0.018) 3px,
+    rgba(255, 255, 255, 0.018) 62px,
+    transparent 62px,
+    transparent 66px
+  );
+  mask-image: linear-gradient(to bottom, black, transparent 85%);
+  -webkit-mask-image: linear-gradient(to bottom, black, transparent 85%);
+}
